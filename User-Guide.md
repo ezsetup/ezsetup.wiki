@@ -1,18 +1,4 @@
-EZSetup
-
-Cybersecurity Lab Management Software
-
-User Guide
-
-Logo?
-
-University of Arkansas at Little Rock
-
-Nexus Cybersecurity Lab
-
-Contents
-
-[[TOC]]
+TODO: Create ToC
 
 # Introduction
 
