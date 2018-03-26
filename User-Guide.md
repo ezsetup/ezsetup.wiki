@@ -110,8 +110,6 @@ Each of the servers described above must run on a Linux distribution.  Whichever
 
 The EZSetup development team currently uses Ubuntu 16.04 (LTS), which you can download [here](https://www.ubuntu.com/download/server/thank-you?country=US&version=16.04.3&architecture=amd64).  Using this will allow you to use the included install-docker.sh and install-compose.sh scripts to automate installing Docker Community Edition and [Docker Compose](https://docs.docker.com/compose/install/).  If you choose to download a distribution yourself, be sure that you download the server version, **not** the desktop version.
 
-What are the minimum system requirements for these servers, other than that they be able to run Docker 17?
-
 ## Deploying the Database Server
 
 1. Install your preferred Linux distribution on either a physical or virtual machine.  This machine must have network access to the application server and to the cloud on which you plan to deploy EZSetup labs.  (It may exist within the cloud you plan to use for labs.)
