@@ -13,7 +13,6 @@
       * [New Lab](#new-lab)
       * [Manage Existing Lab](#manage-existing-lab)
          * [Deploying on OpenStack](#deploying-on-openstack)
-         * [Deploying on AWS](#deploying-on-aws)
    * [Scenarios](#scenarios-1)
       * [New Scenario](#new-scenario)
          * [Canvas](#canvas)
@@ -232,7 +231,7 @@ Once you have added users, select deployment details at the bottom of the page.
 
 For OpenStack, "AuthURL" will automatically fill to http://keystone.maas:5000/v2.0, but you may need to adjust it to match your OpenStack platform.  To find the appropriate URL, log in to your OpenStack account and select Project › API Access in the lefthand menu.  When the API Access page loads, your AuthURL is listed next to the “Identity” service.
 
-![image alt text](image_14.png)
+![How to find Openstack authentication URL](image_14.png)
 
 If you have an account with [Chameleon Cloud](https://www.chameleoncloud.org/), you can use https://openstack.tacc.chameleoncloud.org:5000/v2.0; note that you need a Chameleon account for this to work.  The remaining fields are for your OpenStack username and password and the OpenStack project on which you wish to deploy the lab.
 
@@ -240,84 +239,83 @@ If you have an account with [Chameleon Cloud](https://www.chameleoncloud.org/), 
 
 To locate a project to which you have access, see either Identity › Projects in the lefthand menu or the dropdown menu at the top-left of the page:
 
-![image alt text](image_16.png)
+![How to locate Openstack project names 1](image_16.png)
 
-![image alt text](image_17.png)
+![iHow to locate Openstack project names 2](image_17.png)
 
 When you click "DEPLOY," you will see a loading screen showing a slice of the lab for each user you added:
 
-![image alt text](image_18.png)
+![Deploying page](image_18.png)
 
 If you check your OpenStack backend, you will notice some new instances.  Select Compute › Instances in the lefthand menu to view them.
 
-![image alt text](image_19.png)
+![List of newly deployed Openstack instances](image_19.png)
 
 [Change images to new OS backend when available.]
 
 If you look at Network › Network Topology in the lefthand menu, you can see the new network in the overall OpenStack architecture:
 
-![image alt text](image_20.png)
+![The newly created Openstack network topology](image_20.png)
 
 The lavender grouping is the WAN with Charles:
 
-![image alt text](image_21.png)
+![Openstack topology 1](image_21.png)
 
-![image alt text](image_22.png)
+![iOpenstack topology 2](image_22.png)
 
 The green grouping is the LAN with Alice and Bob:
 
-![image alt text](image_23.png)
+![Openstack topology 3](image_23.png)
 
-![image alt text](image_24.png)
+![Openstack topology 4](image_24.png)
 
-![image alt text](image_25.png)
+![Openstack topology 5](image_25.png)
 
 When all parts of each slice are finished deploying on OpenStack, you will see that the slices are active, and you will have the option to delete the lab with the "DESTROY" button.
 
-![image alt text](image_26.png)
+![Successfully deployed lab](image_26.png)
 
 
 # Scenarios
 
 This tab is used to create and maintain scenarios, which are templates from which you can build labs.  Any scenarios that you have permission to edit will be listed numerically.  You can edit any of them or add a new one.
 
-![image alt text](image_27.png)
+![Scenario tab overview](image_27.png)
 
-An example scenario is given in the image below, which represents two networks connected by a router.  The first network, a local area network, or LAN, has two computers, or instances, connected to it; these are labeled Alice and Bob.  The second network, a wide area network, or WAN, only has one instance, Charles, connected to it.  %EXPLAIN FURTHER%  ??Explain how this works on the cloud??  Part of intro.
+An example scenario is given in the image below, which represents two networks connected by a router.  The first network, a local area network, or LAN, has two computers, or instances, connected to it; these are labeled Alice and Bob.  The second network, a wide area network, or WAN, only has one instance, Charles, connected to it.
 
-![image alt text](image_28.png)
+![An EZSetUp topology example](image_28.png)
 
  
 
 ## New Scenario
 
-To create a new scenario, click the "New scenario" button below the list of editable scenarios.
+To create a new scenario, click the "Create scenario" button.
 
-![image alt text](image_29.png)
+![Create scenario button](image_29.png)
 
-You will see scenario-creation page.
+You will see the scenario creation page.
 
-![image alt text](image_30.png)
+![Scenario creation page](image_30.png)
 
-This top part of this page is separated into three gray sections:  the left one is for tools and the backup/restore utility; the middle one is the canvas, on which the scenario is laid out visually; and the right one is displays properties and options for items that are selected on the canvas.  The bottom part of the page is where you enter information about the scenario and publish it for use in labs.  Here is an example of what the page looks like after adding scenario items:
+This top part is for tools and the backup/restore utility; and right below that is the canvas, on which the scenario is laid out visually; and the right pane is displays properties and options for items that are selected on the canvas. Here is an example of what the page looks like after adding scenario items:
 
-![image alt text](image_31.png)
+![Scenario example](image_31.png)
 
 ### Canvas
 
 The canvas is the middle area on the screen and visually represents the scenario’s topology.
 
-![image alt text](image_32.png)
+![The canvas](image_32.png)
 
 Hovering over any item on the canvas will highlight it with an aqua-colored glow:
 
-![image alt text](image_33.png)
 
 ### Tools
 
 Tools provide options for manipulating the topology represented on the canvas.  Use them by clicking inside the canvas.
 
-![image alt text](image_34.png)
+![The tools box](image_34.png)
 
 #### Select
 
@@ -327,61 +325,54 @@ The "Select" tool allows you to select items that you have placed on the canvas.
 
 The "Instance" tool allows you to place instances, or VMs, onto the canvas.  Instances represent the computers in the scenario and can be set up with a variety of operating systems and functionalities (see Properties below).  Click within the canvas to add an instance to the topology.
 
-![image alt text](image_35.png)
+![Instances in the canvas](image_35.png)
 
 #### Router
 
-The "Router" tool allows you to place routers onto the canvas.  Routers connect different networks, such as the LAN and the WAN in the example.  Click within the canvas to add one to the topology.
+The "Router" tool allows you to place routers onto the canvas.  Routers connect different networks.  Click within the canvas to add one to the topology.
 
-![image alt text](image_36.png)
+![Routers in the canvas](image_36.png)
 
 #### Network
 
 The "Network" tool allows you to place networks onto the canvas.  Networks connect individual instances and routers to one another, and all links within a network have IP addresses that fall within the limits specified by its CIDR property.  Click within the canvas to add a network to the topology.
 
-![image alt text](image_37.png)
+![Networks in the canvas](image_37.png)
 
 #### Link
 
 The "Link" tool allows you to place links between instances, routers, and networks.  A link can only go from an instance to a network or from a router to a network, and it represents the IP address that the instance or router has within that network.  Two items cannot be connected by more than one link.  To place a link, click the item at one end and then the item at the other end.  Because of technical limitations, the final number in an IP address must be at least 3.  (Additionally, none of the four numbers in an IP address may exceed 255.  See the [Wikipedia article](https://en.wikipedia.org/wiki/IPv4) for more information.)
 
-![image alt text](image_38.png)
+![Links in the canvas](image_38.png)
 
-### Backup / Restore
-
-"Backup" is an export utility that allows you to download a JSON file containing information about your scenario.  This is how you can save your work on a scenario for use on other accounts or simply save it without publishing it.
-
-"Restore" is an import utility that is currently not implemented.  It allows you to load a scenario from an exported JSON file.
-
-![image alt text](image_39.png)
 
 ### Properties
 
-The properties window contains information about the currently selected item on the canvas and allows you to delete it if you wish.
+The properties window contains information about the currently selected item on the canvas and allows you to edit properties of an element.
 
-![image alt text](image_40.png)
+![Properties pane](image_40.png)
 
 #### Instance Properties
 
-Instance properties include name, image, and options to enable password authentication and noVNC.
+Instance properties include name, image, and available configurations.
 
-![image alt text](image_41.png)
+![Instance properties](image_41.png)
 
-"Name" helps you distinguish instances from one another; an instance’s name is displayed above it.  A single name may be used on multiple instances, but this practice is not recommended.  “Image” is the VM image from which you wish to boot the instance; you must enter the name of the image exactly as it is in OpenStack or AWS, which ever you intend to use.  “Enable password authentication” generates a random password for the instance’s default account; if this box is left unchecked, the password will be set to the default for that instance’s operating system.  “noVNC” provides a web-based GUI accessible via a link in the instance’s properties after you deploy the lab; leaving this box unchecked forces the user to connect using SSH.  ??Note that the “noVNC” option only works when deploying on OpenStack?? [I’m not sure why I put that there, but I had a reason at one point…]
+"Name" helps you distinguish instances from one another; an instance’s name is displayed above it.  A single name may be used on multiple instances, but this practice is not recommended.  “Image” is the VM image from which you wish to boot the instance; you must enter the name of the image exactly as it is in OpenStack. "Flavor" basically defines how large the instance is. “Enable password authentication” generates a random password for the instance’s default account; if this box is left unchecked, the password will be set to the default for that instance’s operating system.  “noVNC” provides a web-based GUI accessible via a link in the instance’s properties after you deploy the lab; leaving this box unchecked forces the user to connect using SSH.
 
 #### Router Properties
 
 Router properties include name and options to enable password authentication and noVNC.
 
-![image alt text](image_42.png)
+![Router properties](image_40.png)
 
-"Name" helps you distinguish instances from one another, though a router’s name is not displayed next to it.  As with instances, “Enable password authentication” generates a random password for the router’s default account; if this box is left unchecked, the password will be set to the default for that router’s operating system.  Also as with instances, “noVNC” provides a web-based GUI accessible via a link in the router’s properties after you deploy the lab; leaving this box unchecked forces the user to connect using SSH.  ??Note that the “noVNC” option only works when deploying on OpenStack?? [I’m not sure why I put that there, but I had a reason at one point…]
+"Name" helps you distinguish instances from one another, though a router’s name is not displayed next to it.  As with instances, “Enable password authentication” generates a random password for the router’s default account; if this box is left unchecked, the password will be set to the default for that router’s operating system.  Also as with instances, “noVNC” provides a web-based GUI accessible via a link in the router’s properties after you deploy the lab; leaving this box unchecked forces the user to connect using SSH.
 
 #### Network Properties
 
 Network properties include name and CIDR configuration.
 
-![image alt text](image_43.png)
+![Network properties](image_43.png)
 
 "Name" distinguishes routers from one another; an instance’s name is displayed above it.  A single name may be used on multiple instances, but this practice is not recommended.  “CIDR” specifies the range of IP addresses on the network.  (See [CIDR](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing#CIDR_notation) on Wikipedia for more information.)
 
@@ -389,37 +380,33 @@ Network properties include name and CIDR configuration.
 
 Links only contain IP addresses.  The address entered for a link must fall within the limits specified by its network’s CIDR property.
 
-![image alt text](image_44.png)
+![Link properties](image_44.png)
 
-### Publishing Information
+### Scenario Information
 
-The name and description assigned at the bottom of the page determine how the scenario appears in the scenario list upon publication.  The name will also show up in the list of available scenarios when creating labs.  "Publicly available" allows other lab administrators—users with lab permissions—to create labs based on the scenario; this designation may be given or revoked at any time.  [I still need to test what happens when a scenario is made publicly unavailable while another admin is using it to create a lab, but I currently don’t have access to two computers in order to do this.]
+The name and description assigned at the bottom of the page determine how the scenario appears in the scenario list upon publication.  The name will also show up in the list of available scenarios when creating labs.  "Publicly available" allows other lab administrators—users with lab permissions—to create labs based on the scenario; this designation may be given or revoked at any time.
 
-![image alt text](image_45.png)
+![Scenario information](image_45.png)
 
 ## Edit Existing Scenario
 
-To edit an existing scenario, click on the blue edit button to the right of its name in the scenario list.
+To edit an existing scenario, click on the blue edit button in the scenario list.
 
-![image alt text](image_46.png)
-
-The edit page allows you to change the same properties and looks nearly identical.  The only difference is that the "Publish" button is now an “Update” button:
-
-![image alt text](image_47.png)
+![Edit scenario button](image_46.png)
 
 # Users
 
 Users that you have added are displayed in a list.
 
-![image alt text](image_48.png)
+![Users list](image_48.png)
 
 To create a new user, click the "New User" button at the top of the list.
 
-![image alt text](image_49.png)
+![Create user button](image_49.png)
 
 This will take you to the new user page.
 
-![image alt text](image_50.png)
+![New user page](image_50.png)
 
 Enter the user’s information and select the permissions they will have.  "Labs management" gives the user permission to create and manage labs, “Scenarios management” permission to create and edit scenarios, and “Users management” permission to add new users.
 
@@ -441,7 +428,7 @@ Notice that the administrator has all four tabs—Labs, Scenarios, Users, and Wo
 
 # Workspace
 
-The Workspace tab shows all of the labs that have been deployed for a user.  More specifically, it shows a list of the slice of each lab that has been allocated to that user.
+The Workspace tab shows all of the labs that have been assigned for a user.  More specifically, it shows a list of the slice of each lab that has been assigned to that user.
 
 ![image alt text](image_56.png)
 
