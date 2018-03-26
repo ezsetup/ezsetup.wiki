@@ -178,7 +178,7 @@ You can now navigate to your application server in a web browser.  Simply enter 
 
 3. Enter your registered email address and password.  Click "Sign In."
 
-![image alt text](image_1.png)
+![EZSetup login screen](image_1.png)
 
 Depending on your privileges, you will see between one and four tabs:  "Labs," “Scenarios,” “Users,” and “Workspace.”
 
