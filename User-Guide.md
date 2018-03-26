@@ -159,9 +159,10 @@ export POSTGRES_PASSWORD
 export POSTGRES_HOST
 ```
 
-5. Copy content of this file to `~/docker-compose.yml`, then start the docker-compose:
-
+5. Copy content of this [file](https://raw.githubusercontent.com/ezsetup/deployment/master/docker-compose.yml) to `docker-compose.yml`, and this [file](https://raw.githubusercontent.com/ezsetup/deployment/master/up-services.sh) to `up-services.sh` then start the docker-compose:
+```bash
 bash up-services.sh all
+```
 
 6. If you have a firewall in place, allow incoming and outgoing TCP traffic on ports 80, 443, and 5002.  This permits communications with other computers for HTTP, HTTPS, and EZSetup, respectively.
 
