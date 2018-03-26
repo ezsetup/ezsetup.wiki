@@ -73,7 +73,7 @@ EZSetup also provides a user panel that aims to provide only the information nec
 
 Like other Web applications, EZSetup is accessed through a web browser and a login page. Once logged in, the admin panel will be displayed for lab managers and administrators, and the user panel will be displayed for normal end users.  A lab manager on the admin panel can either choose an existing scenario from a drop-down list or create a new one on the scenario design canvas.  After that, they can create a lab based on the selected scenario and then deploy it to a cloud (e.g., OpenStack or Amazon AWS) by supplying their cloud credentials.  The last step is to specify the lab’s users; a separate slice will be created for each.  After logging in, regular lab users can find the labs to which they have been granted access and see the network topology information of their registered lab, such as IP addresses.  Console access and snapshot creation are realized via the compute APIs provided by the different cloud services.  The workflows for lab managers and lab users are illustrated here.
 
-![image alt text](image_0.png)
+![Workflow overview](image_0.png)
 
 ### Scenarios
 
@@ -410,51 +410,51 @@ This will take you to the new user page.
 
 Enter the user’s information and select the permissions they will have.  "Labs management" gives the user permission to create and manage labs, “Scenarios management” permission to create and edit scenarios, and “Users management” permission to add new users.
 
-![image alt text](image_51.png)
+![Avalable permissions](image_51.png)
 
 Click the "SUBMIT" button to add the user, who will then show in the list of users:
 
-![image alt text](image_52.png)
+![Newly created user](image_52.png)
 
 The user that was just added is an administrator because she has all three available permissions.  To add a standard user, such as a student, fill out the "Full name," “Email address,” and “Password” fields on the new user page, but do not select any of the permissions:
 
-![image alt text](image_53.png)
+![Standard user: no special permissions](image_53.png)
 
 Notice that the administrator has all four tabs—Labs, Scenarios, Users, and Workspace—whereas the standard user only has a single tab for his workspace:
 
-![image alt text](image_54.png)
+![Tabs available for administrator (instructor) users](image_54.png)
 
-![image alt text](image_55.png)
+![Tabs available for standard (student) users](image_55.png)
 
 # Workspace
 
 The Workspace tab shows all of the labs that have been assigned for a user.  More specifically, it shows a list of the slice of each lab that has been assigned to that user.
 
-![image alt text](image_56.png)
+![Workspace tab overview](image_56.png)
 
 Click the blue "View" button next to the lab’s title to view its setup.  This mirrors the scenario on which the lab is based.
 
-![image alt text](image_57.png)
+![Topology view](image_57.png)
 
 Click on any item—instance, router, network, or link—to view its properties.
 
-![image alt text](image_58.png)
+![Properties pane](image_58.png)
 
 ## Instance / Router Properties
 
 Instances and routers share the same types of properties:  name, public IP address, VNC access link, password, and status.
 
-![image alt text](image_59.png)
+![Instance/router properties](image_59.png)
 
 "Name" describes the name of the instance or router.  Users will see this in the instance or router’s terminal; for example, when in the terminal for the instance represented above, the command line will show ubuntu@victim.  “Public IP” is the IP address that faces the public network, which is to say the one that you can use to access it directly via SSH.  “VNC” provides the link to open the instance or router’s web-based GUI; this option does not exist if the instance or router was deployed without the “noVNC” box checked in its scenario.
 
-![image alt text](image_60.png)
+![noVNC window 1](image_60.png)
 
-![image alt text](image_61.png)
+![noVNC window 2](image_61.png)
 
 "Password" is the password you use to access the instance or router through either VNC or SSH.  To display it, click the “Show” button nest to the “Password” label:
 
-![image alt text](image_62.png)			![image alt text](image_63.png)
+![Hidden instance password](image_62.png)			![Show instance password](image_63.png)
 
 "Status" indicates whether the instance or router is active and thus can be accessed.
 
@@ -462,7 +462,7 @@ Instances and routers share the same types of properties:  name, public IP addre
 
 Network properties include name and CIDR notation.
 
-![image alt text](image_64.png)
+![Network properties](image_64.png)
 
 "Name" distinguishes networks from one another.  “CIDR” shows the CIDR notation for the range of IP addresses that the network covers.
 
@@ -470,7 +470,7 @@ Network properties include name and CIDR notation.
 
 A link only has a single property:  its IP address.
 
-![image alt text](image_65.png)
+![Link properties](image_65.png)
 
 Bear in mind that this is the IP address of the instance or router at one end of the link within the network at the other end.
 
