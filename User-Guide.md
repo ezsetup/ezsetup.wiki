@@ -137,57 +137,33 @@ sudo docker run -d -p 5432:5432 --name ezsetup_pg --restart=unless-stopped -e PO
 
 ## Deploying the Application Server
 
-The application server is a little more complicated.  It holds Docker containers for the proxy server as well as the frontend and backend APIs.  The EZSetup release notes are supposed to have the latest version numbers of these containers; what are these, and how does one find them?  Docker Compose is needed to allow the three containers to run together.
+The application server is a little more complicated.  It holds Docker containers for the proxy server as well as the frontend, the backend APIs, and the background worker. Docker Compose is needed to allow the three containers to run together.
 
 1. Install your preferred Linux distribution on either a physical or virtual machine.  This machine must have network access to the application server and to the cloud on which you plan to deploy EZSetup labs.  (It may exist within the cloud you plan to use for labs.)
 
 2. Log in to the server directly or via SSH.
 
-8. Copy all included scripts to your home directory in the server and make them runnable with the following command:
+3. Install [Docker Community Edition](https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition) and [Docker Compose](https://docs.docker.com/compose/install/).  
 
-chmod 755 ~/*.sh
+4. Add the following lines to your ~/.env file:
 
-3. Install [Docker Community Edition](https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition) and [Docker Compose](https://docs.docker.com/compose/install/).  If you are using Ubuntu, you may run the included install-docker.sh and install-compose.sh scripts with the following command:
-
-~/install-docker.sh && ~/install-compose.sh
-
-4. Log in to your GitLab Docker registry with the following command:
-
-sudo docker login registry.gitlab.com
-
-Then supply your GitLab username and password.
-
-5. Add the following lines to your ~/.env file:
-
-WEBAPP_VUE_VERSION=0.9.3 *[or newer version]*
-
-REVERSE_PROXY_VERSION=0.4.2 *[or newer version]*
-
-API_SERVER_VERSION=0.9.6-rc1 *[or newer version]* #THERE IS NO v0.9.6-rc2
-
+```bash
 POSTGRES_USER=ezsetup
-
 POSTGRES_PASSWORD=*[your database password]*
-
-POSTGRES_HOST=*[your database server’s local IP address]*
+POSTGRES_HOST=*[your database server’s IP address]*
 
 export WEBAPP_VUE_VERSION
 
-export REVERSE_PROXY_VERSION
-
-export API_SERVER_VERSION
-
 export POSTGRES_USER
-
 export POSTGRES_PASSWORD
-
 export POSTGRES_HOST
+```
 
-6. Ensure that docker-compose.yml, up-services.sh, and down-services.sh are in your home directory.  Then run the following command from your home directory:
+5. Copy content of this file to `~/docker-compose.yml`, then start the docker-compose:
 
 bash up-services.sh all
 
-7. If you have a firewall in place, allow incoming and outgoing network traffic on ports 80, 443, and 5002.  This permits communications with other computers for HTTP, HTTPS, and EZSetup, respectively.  Both TCP and UDP?
+6. If you have a firewall in place, allow incoming and outgoing TCP traffic on ports 80, 443, and 5002.  This permits communications with other computers for HTTP, HTTPS, and EZSetup, respectively.
 
 ## Go to EZSetup
 
