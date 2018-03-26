@@ -172,17 +172,15 @@ You can now navigate to your application server in a web browser.  Simply enter 
 
 # Logging In
 
-1. Start OpenVPN GUI.  In the system tray at the right side of the taskbar, right-click the OpenVPN GUI icon and select "Connect."  Enter your username and password and wait for the connection to be established.
+1. Open a web browser and navigate to your EZSetup login page.  If you do not know the URL, ask your EZSetup administrator.
 
-2. Open a web browser and navigate to your EZSetup login page.  If you do not know the URL, ask your EZSetup administrator.
-
-3. Enter your registered email address and password.  Click "Sign In."
+2. Enter your registered email address and password.  Click "Sign In."
 
 ![EZSetup login screen](image_1.png)
 
 Depending on your privileges, you will see between one and four tabs:  "Labs," “Scenarios,” “Users,” and “Workspace.”
 
-![image alt text](image_2.png)
+![List of tabs](image_2.png)
 
 This user is the EZSetup Manager and has permissions to manage labs, scenarios, and other users but does not have any workspaces.  The "Workspace" tab only appears for users that this user creates, regardless of the permissions they have been given.
 
@@ -190,53 +188,45 @@ This user is the EZSetup Manager and has permissions to manage labs, scenarios, 
 
 This tab is used to create and maintain labs.  Each lab should be built from a scenario and provided to a number of users.  Any labs you have permission to manage will be listed numerically.  You can edit any of them or add a new one.
 
-![image alt text](image_3.png)
+![The Lab tab](image_3.png)
 
 ## New Lab
 
-Create a new lab by clicking the "New lab" button below the list of available labs.
+Create a new lab by clicking the "Create lab" button.
 
-![image alt text](image_4.png)
+![Create lab button](image_4.png)
 
-You will see the lab-creation page.
+You will see the lab creation page.
 
-![image alt text](image_5.png)
+![Lab creation page](image_5.png)
 
-The name and description assigned determine how the lab appears in the lab list upon creation; they are also visible to users the users you specify when managing the lab.  "Scenario type" is a dropdown list filled with scenarios created using the “Scenarios” tab; you may also click “New scenario” to create a new one.
-
-![image alt text](image_6.png)
+The name and description assigned determine how the lab appears in the lab list upon creation; they are also visible to users the users you specify when managing the lab.  "Scenario type" is a dropdown list filled with scenarios created using the “Scenarios” tab; you may also click “Create scenario” to create a new one.
 
 When you have finished setting the name, description, and scenario type, click the green "CREATE" button at the bottom of the page.
 
 ## Manage Existing Lab
 
-To manage a lab you have created or been given permission to manage, click the blue "Manage" button to the right of its name in the lab list.
+To manage a lab you have created or been given permission to manage, click the "Manage" button to the right of its name in the lab list.
 
-![image alt text](image_7.png)
+![Manage lab button](image_7.png)
 
-You will see the deployment page, where you can set the users to whom the lab will be given, and you can select the details of how to deploy the lab using either OpenStack or Amazon Web Services (AWS):
+For undeployed lab, you'll see the "Deploy" button instead. By clicking it, you will see the deployment page, where you can set the users to whom the lab will be assigned, and you can select the details of how to deploy the lab:
 
-![image alt text](image_8.png)
+![Lab deployment page](image_8.png)
 
-To select a user, enter all or part of their name or email address into the search field and click the blue "Search" button.  This will bring up a list of users whose names or email addresses match the search.
+To assign the lab to a user, enter all or part of their name or email address into the search field.  This will bring up a list of users whose names or email addresses match the search.
 
-![image alt text](image_9.png)
+![How to search and assign user](image_9.png)
 
-Click the "Add" button next to a user to add them to the users list.
-
-![image alt text](image_10.png)
+Press enter or click to the suggestion a user to add them to the users list.
 
 Continue to add users in this way until you have selected all of the users you want.
 
-![image alt text](image_11.png)
-
 Note that you can also find multiple users at once.  To find all users with email addresses at ualr.edu, simply search for "ualr.edu":
 
-![image alt text](image_12.png)
+![Search for multiple users at once](image_12.png)
 
-Once you have added users, select deployment details at the bottom of the page.  The layout is different depending on whether you plan to deploy on OpenStack or AWS:
-
-![image alt text](image_13.png)
+Once you have added users, select deployment details at the bottom of the page.
 
 ### Deploying on OpenStack
 
@@ -246,7 +236,7 @@ For OpenStack, "AuthURL" will automatically fill to http://keystone.maas:5000/v2
 
 If you have an account with [Chameleon Cloud](https://www.chameleoncloud.org/), you can use https://openstack.tacc.chameleoncloud.org:5000/v2.0; note that you need a Chameleon account for this to work.  The remaining fields are for your OpenStack username and password and the OpenStack project on which you wish to deploy the lab.
 
-![image alt text](image_15.png)
+![Enter Openstack credentials for deployment](image_15.png)
 
 To locate a project to which you have access, see either Identity › Projects in the lefthand menu or the dropdown menu at the top-left of the page:
 
@@ -286,11 +276,6 @@ When all parts of each slice are finished deploying on OpenStack, you will see t
 
 ![image alt text](image_26.png)
 
-### Deploying on AWS
-
-For AWS, you must specify your access key ID and secret access key and the AWS region in which you wish to deploy the lab.  !!I have lost my credentials for logging into AWS and won’t be able to show how to find Access Key ID and Secret Access Key!!
-
-%ADD AWS EXAMPLE%
 
 # Scenarios
 
