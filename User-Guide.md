@@ -116,41 +116,24 @@ The EZSetup development team currently uses Ubuntu 16.04 (LTS), which you can do
 
 2. Log in to the server directly or via SSH.
 
-3. Copy all included scripts to your home directory in the server and make them runnable with the following command:
+3. Install [Docker Community Edition](https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition). 
 
-chmod 755 ~/*.sh
-
-4. Install [Docker Community Edition](https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition).  If you are using Ubuntu, you may run the included install-docker.sh script with the following command:
-
-~/install-docker.sh
-
-5. Log in to your GitLab Docker registry with the following command:
-
-sudo docker login registry.gitlab.com
-
-Then supply your GitLab username and password.
-
-6. Add the following lines to your ~/.env file:
-
+4. Add the following lines to your ~/.env file:
+```bash
 POSTGRES_USER=ezsetup
-
 POSTGRES_PASSWORD=*[your database password]*
-
-PG_IMAGE_VERSION=*[**Docker image version no.; WHAT IS THIS?**]*
-
 PGDATA=/var/lib/postgresql/data/pgdata
-
 export POSTGRES_USER
-
 export POSTGRES_PASSWORD
-
-export PG_IMAGE_VERSION
-
 export PGDATA
+```
 
-7. Run the included start-db.sh with the following command:
+5. Start the database:
 
-~/start-db.sh
+```bash
+source ~/.env
+sudo docker run -d -p 5432:5432 --name ezsetup_pg --restart=unless-stopped -e POSTGRES_USER=${POSTGRES_USER} -e POSTGRES_PASSWORD=${POSTGRES_PASSWORD} -e PGDATA=${PGDATA} -v $(CURDIR)/pgdata:${PGDATA} ezsetup/pg:latest 
+```
 
 ## Deploying the Application Server
 
