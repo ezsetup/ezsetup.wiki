@@ -30,6 +30,7 @@
             * [Link Properties](#link-properties)
          * [Publishing Information](#publishing-information)
       * [Edit Existing Scenario](#edit-existing-scenario)
+      * [Import / Export Scenario](#import--export-scenario)
    * [Users](#users)
    * [Workspace](#workspace)
       * [Instance / Router Properties](#instance--router-properties)
@@ -209,7 +210,7 @@ To manage a lab you have created or been given permission to manage, click the "
 
 ![Manage lab button](image_7.png)
 
-For undeployed lab, you'll see the "Deploy" button instead. By clicking it, you will see the deployment page, where you can set the users to whom the lab will be assigned, and you can select the details of how to deploy the lab:
+For undeployed lab, you will see the deployment page, where you can set the users to whom the lab will be assigned, and you can select the details of how to deploy the lab:
 
 ![Lab deployment page](image_8.png)
 
@@ -393,6 +394,18 @@ The name and description assigned at the bottom of the page determine how the sc
 To edit an existing scenario, click on the blue edit button in the scenario list.
 
 ![Edit scenario button](image_46.png)
+
+## Import / Export Scenario
+
+You may want to export a scenario to a local file and import it back later or send the scenario to other users. EZSetup supports exporting a scenario to a json file, as well as importing a json-based scenario file.
+
+To export a scenario, choose Edit an existing scenario, then use Export button. You may want to change the name and location for the exported scenario file.
+![Export a scenario](image_export_scenario.png)
+
+To import a scenario, go to the Scenario tab, and choose the Import button. A file browser will appear so you can locate the scenario file in your local computer. Then you have two options: further editting it, or simply clicking to the "Create" button to finally import it.
+![Import a scenario](image_import_scenario.png)
+
+
 
 # Users
 
