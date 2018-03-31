@@ -3,16 +3,16 @@
          * [The Frontend](#the-frontend)
          * [Scenarios](#scenarios)
          * [The Backend](#the-backend)
-   * [Deploying EZSetup](#deploying-ezsetup)
+   * [Deployment of EZSetup](#deployment-of-ezsetup)
       * [Basic Requirements](#basic-requirements)
-      * [Deploying the Database Server](#deploying-the-database-server)
-      * [Deploying the Application Server](#deploying-the-application-server)
-      * [Go to EZSetup](#go-to-ezsetup)
-   * [Logging In](#logging-in)
+      * [Deployment of the Database Server](#deployment-of-the-database-server)
+      * [Deployment of the Application Server](#deployment-of-the-application-server)
+      * [Access to EZSetup](#access-to-ezsetup)
+   * [Login](#login)
    * [Labs](#labs)
-      * [New Lab](#new-lab)
-      * [Manage Existing Lab](#manage-existing-lab)
-         * [Deploying on OpenStack](#deploying-on-openstack)
+      * [Creating a New Lab](#creating-a-new-lab)
+      * [Managing an Existing Lab](#managing-an-existing-lab)
+         * [Deployment on OpenStack](#deployment-on-openstack)
    * [Scenarios](#scenarios-1)
       * [New Scenario](#new-scenario)
          * [Canvas](#canvas)
@@ -40,65 +40,46 @@
 
 # Introduction
 
-EZSetup is a novel Web application capable of creating a variety of user-defined cybersecurity practice environments (e.g., labs and competition scenarios) in one or more computing clouds (e.g., OpenStack or Amazon AWS).  Distinct from previous cloud-based solutions, EZSetup does not rely on a particular cloud platform or technology.  It can interact with multiple clouds and instantiate virtual environments for security practices within them simultaneously, making EZSetup flexible and scalable. EZSetup provides a Web user interface for practice designers to visually create a practice scenario by dragging and dropping icons and the links between them, and it separates the Web interface for practice designers—the admin panel—from the one for practice executors—the user panel.  By doing so, EZSetup allows for customization and significantly reduces overhead in creating and using practice environments.  Completely spared from the complexity in creating practice environments, end users can jump right in and fully concentrate on cybersecurity practice.
+EZSetup is a novel Web application capable of creating a variety of user-defined security and networking practice environments (e.g., labs and competition scenarios) in one or more computing clouds (e.g., OpenStack).  Distinct from previous cloud-based solutions, EZSetup does not rely on a particular cloud platform or technology.  It can interact with multiple clouds and instantiate virtual environments for security and other practices within them simultaneously, making EZSetup flexible and scalable. EZSetup provides a Web user interface for practice designers to visually create a practice scenario by dragging and dropping icons and the links between them, and it separates the Web interface for practice designers—the admin panel—from the one for practice executors—the user panel.  By doing so, EZSetup allows for customization and significantly reduces overhead in creating and using practice environments.  Completely spared from the complexity in creating practice environments, end users can jump right in and fully concentrate on practice.
 
 EZSetup is among the latest in cloud-based platforms, a new trend in virtualization wherein complex networks and labs can be created at scale using public or private cloud resources.  One way EZSetup is unique is that it supports not only private clouds but also public clouds, which is not available in other security practice tools and systems.  In addition, the capability of working with multiple clouds and on-demand lab creation and server auto-configuration features make it highly flexible and scalable.
 
-EZSetup was proposed by Yanyan Li, Dung Nguyen, and Mengjun Xie, Ph.D., in a paper published in the Proceedings of the 18th ACM Annual Conference on Information Technology Education (SIGITE'17).  You can view the full paper [here](https://mengjunxie.org/papers/SIGITE_2017.pdf) (DOI 10.1145/3125659.3125699).  The goal is to provide an easy and user-friendly mechanism to create virtual environments for cybersecurity practice on demand and at scale.  EZSetup can be applied to both academic curriculum (e.g., security labs) and extracurricular activities (e.g., cyber defense competitions).  With EZSetup, the authors hope to further lower the barriers in promoting hands-on cybersecurity practices and help address projected shortages of cybersecurity professionals.
+EZSetup was proposed by Yanyan Li, Dung Nguyen, and Mengjun Xie, Ph.D., in a paper published in the Proceedings of the 18th ACM Annual Conference on Information Technology Education (SIGITE'17).  The full paper can be accessed at https://mengjunxie.org/papers/SIGITE_2017.pdf (DOI 10.1145/3125659.3125699). Please refer to the paper for the design detail of EZSetup. The goal of EZSetup is to provide an easy and user-friendly mechanism to create virtual environments for security and networking practices on demand and at scale.  EZSetup can be applied to both academic curriculum (e.g., security labs) and extracurricular activities (e.g., cyber defense competitions).  EZSetup aims to further lower the barriers in promoting hands-on security practices and help address projected shortages of cybersecurity professionals.
 
 ## System Design
 
-This is the overview of EZSetup.
+EZSetup is a Web application consisting of a frontend (user interface (UI)) and a backend. It can be deployed on a physical or virtual Web server.  In order to use EZSetup to create a virtual environment in a computing cloud (e.g., an OpenStack cloud), a user is required to have access to the target cloud and have all necessary cloud resources (such as computing, networking, and storage resources) for the environment.
 
-It consists of a frontend (Web-based user interface (UI)) and a backend (the internal database not shown in here).  EZSetup is a Web application.  It can be deployed on a physical or virtual Web server.  In order to use EZSetup to create a virtual cybersecurity practice environment in a computing cloud (e.g., an OpenStack cloud), a user is required to have access to the target cloud and have necessary cloud resources (such as computing, networking, and storage resources) for the environment.
-
-EZSetup aims to make it easy to create and deploy cybersecurity practice scenarios (e.g., labs or competitions) in a cloud by providing a user-friendly frontend and hiding all the technical complexity in the backend.  A lab instructor/manager or a competition creator only needs to fill in the cloud access credentials and a few parameters (e.g., a specific practice scenario and the specific users to whom it will be deployed) to instantiate a scenario.  EZSetup automates the deployment process by utilizing the specified cloud resources.  Once the deployment is finished, people seeking practice can log into EZSetup and select a scenario (called a lab in the prototype) to join.  By doing so, complexity in configuring a cybersecurity practice environment (e.g., setting virtual networks, routers and servers) is hidden to EZSetup users, whose interest is in security practice instead of environment setup.  In addition, the burden for instructors or managers is also significantly reduced.  EZSetup is designed to provide the following features:
-
-* **Scalable and on-demand service.**  EZSetup can deploy security practice scenarios at scale (e.g., creating labs for only a few students or for hundreds of students) by leveraging the elasticity of computing clouds.  Moreover, EZSetup deployment is on demand, making it flexible and cost effective.
-
-* **Customizable scenarios.**  EZSetup uses YAML-based scenario templates, in which the network topology and system configurations can be clearly defined.  With the Web-based visualization UI, a scenario can be easily created by dragging and dropping network and server icons onto a canvas and setting specific settings on them.
-
-* **Multi-cloud support.**  EZSetup is not designed for any one particular cloud. Instead, it can work with multiple cloud providers; e.g., OpenStack, Amazon AWS, and Google Cloud Platform.  Lab managers and competition organizers can choose the most appropriate cloud for their needs.
-
-* **Open source.**  EZSetup is an open source tool, aiming to benefit the cybersecurity education community and everyone else interested in cybersecurity.
-
-* **Portability.**  EZSetup is a Web application and supports all major Web browsers.
-
-* **Flexible user management.**  EZSetup adopts a multi-layer user management scheme.  All users can be divided into three categories:  EZSetup manager, lab manager, and lab user (lab here refers to a general practice scenario).  Lab managers and lab users are managed by a EZSetup manager.  For example, the instructor of a computer security course can add and manage all registered students as lab users and add a teaching assistant to manage the labs.  A lab manager is able to create, modify, and delete labs.  A lab user can only join existing labs and cannot create any.  The EZSetup manager is able to create, modify, and delete lab managers and lab users in addition to the labs themselves.  For a cyber defense competition scenario, competition organizers can act as the lab manager, and each participating team joins as a lab user, with all team members sharing the same lab user account.  In addition, a lab user can be given access to labs created by multiple lab managers, say if he or she registers for multiple courses.  Similarly, a single person can serve as lab manager under any number of EZSetup Managers (e.g., as a TA for multiple courses).
 
 ### The Frontend
 
-The frontend UI contains two different webpages:  the admin panel and the user panel.  The admin panel is for EZSetup manager and lab managers where they can manage users and labs.  Several components are used in the admin panel including scenario designer, deployment management, and lab management.  The Scenario designer component helps a lab manager design lab scenarios through a visualization UI (i.e., via drag and drop on a canvas).  The deployment management UI helps deploy labs onto a cloud by providing a webpage for deployment parameters and interacting with the specified cloud.  The lab management UI receives network and server status information from the target cloud and displays the status of each created slice in EZSetup.  A slice is a collection of resources dedicated to single a user account.  The number of slices in a lab depends on the number of user accounts that need to access that lab.
+The frontend UI contains two different types of webpages: the admin panel and the user panel. The admin panel is for EZSetup manager and lab managers where they can manage users and labs. Several components are used in the admin panel including scenario designer, deployment management, and lab management.  The scenario designer component helps a lab manager design lab scenarios through a visualization UI (i.e., via drag and drop on a canvas). The deployment management UI helps deploy labs onto a cloud by providing a webpage for deployment parameters and interacting with the specified cloud. The lab management UI receives network and server status information from the target cloud and displays the status of each created slice in EZSetup.  A slice is a collection of resources dedicated to a user in a lab. The number of slices in a lab depends on the number of user accounts that need to access that lab.
 
-EZSetup also provides a user panel that aims to provide only the information necessary for users so that they do not have to focus on lab management. Two main components—the lab listing and the lab viewer—are included in the user panel.  The lab listing displays all the labs deployed to that user.  The user can then see the lab’s network topology as well as detailed network and server information through the lab viewer.
-
-Like other Web applications, EZSetup is accessed through a web browser and a login page. Once logged in, the admin panel will be displayed for lab managers and administrators, and the user panel will be displayed for normal end users.  A lab manager on the admin panel can either choose an existing scenario from a drop-down list or create a new one on the scenario design canvas.  After that, they can create a lab based on the selected scenario and then deploy it to a cloud (e.g., OpenStack or Amazon AWS) by supplying their cloud credentials.  The last step is to specify the lab’s users; a separate slice will be created for each.  After logging in, regular lab users can find the labs to which they have been granted access and see the network topology information of their registered lab, such as IP addresses.  Console access and snapshot creation are realized via the compute APIs provided by the different cloud services.  The workflows for lab managers and lab users are illustrated here.
-
-![Workflow overview](image_0.png)
+EZSetup also provides a user panel that only provides the information necessary for conducting a lab to shield users from the burden of lab management. Two main components—the lab listing and the lab viewer—are included in the user panel.  The lab listing displays all active labs deployed for that user. The user can see the lab's network topology as well as detailed network and server information through the lab viewer.
 
 ### Scenarios
 
-Scenarios are explained in further detail later in the guide; however, as a brief introduction, they describe different types of security exercises such as labs and competitions.  A scenario consists of a scenario template file describing necessary networking and computing resources and several server configuration files specifying the software packages to be installed and the system settings to be applied.  Scenario creation and customization is supported through EZSetup’s Web GUI to cater to the needs of different users and to encourage creation of new scenarios.  EZSetup is aimed to support a wide spectrum of security labs and competitions to save its users time when they build practice environments.  For instance, scenarios currently under development include network security labs (e.g., SYN Flooding attack and DNS attack scenarios), Web security labs (e.g., Cross-Site Scripting attack and SQL Injection attack scenarios), and a CCDC-style cyber defense competition scenario.  The list of scenarios is expected to grow quickly once EZSetup is officially released.
+Scenarios are explained in further detail later in the guide; however, as a brief introduction, they describe different types of security exercises such as labs and competitions.  A scenario consists of a scenario template file describing necessary networking and computing resources and several server configuration files specifying the software packages to be installed and the system settings to be applied.  Scenario creation and customization are supported through EZSetup's Web GUI to cater to the needs of different users and to encourage creation of new scenarios.
 
 ### The Backend
 
 The main function of the backend is to parse the input specified on the admin panel by a lab manager and to interact with the target cloud through specific cloud API to instantiate the scenario(s) in the cloud.  The backend consists of three types of modules:  a command parser, environment builders, and a server configurator.
 
-The command parser can not only select an appropriate environment builder based on the specified cloud provider—e.g., OpenStack or Amazon AWS—but also reconstruct the scenario template based on the specified number of users or teams (slices) so that the reconstructed scenario template defines all the resources required by users or teams.  Essentially, a scenario template created on EZSetup Web GUI only includes the resources needed for one slice.  The total resources that are actually needed are calculated by the command parser based on the slice information provided by a lab manager.
+The command parser can not only select an appropriate environment builder based on the specified cloud provider (e.g., OpenStack or Amazon AWS) but also reconstruct the scenario template based on the given number of users or teams (slices) so that the reconstructed scenario template defines all the resources required by users or teams.  Essentially, a scenario template created on EZSetup Web GUI only includes the resources needed for one slice.  The total resources needed are calculated by the command parser based on the slice information provided by a lab manager.
 
-An environment builder generates the required networks and VM instances for the specified scenario.  Several environment builders are provided in EZSetup, each responsible for interacting with one particular cloud; for example, there is one builder for OpenStack and one for Amazon AWS.  Thus, they enable EZSetup to support multiple clouds.  A separate session is created and maintained for each lab deployment request, making multiple simultaneous deployments possible.  To fulfill a deployment request, one environment builder needs to employ at least three types of APIs provided by a cloud:  identity API, network API, and compute API.  The identity API is needed because the initiator’s identity must be verified before resources are granted.  The network and compute APIs are for requesting the networking and computing resources from the cloud.
+An environment builder generates the required networks and VM instances for the specified scenario.  Several environment builders are provided in EZSetup, each responsible for interacting with one particular cloud; for example, there is one builder for OpenStack (main target) and one for Amazon AWS (still under development). Thus, they enable EZSetup to support multiple clouds. A separate session is created and maintained for each lab deployment request, making multiple simultaneous deployments possible.  To fulfill a deployment request, one environment builder needs to employ at least three types of APIs provided by a cloud:  identity API, network API, and compute API.  The identity API is needed because the initiator's identity must be verified before resources are granted. The network and compute APIs are for requesting the networking and computing resources from the cloud.
 
-The server configurator is mainly used to set up servers based on the specified configuration, e.g., installing a software package or adjusting an application or system setting.  The server configuration is conducted using Ansible playbooks, which define all the actions to be performed on the server so that the configuration is automated without human intervention.  Finally, a SQL database is internally employed in the backend to bookkeep user and system information including user and manager account information and lab settings.
+The server configurator is mainly used to set up servers based on the specified configuration, e.g., installing a software package or adjusting an application or system setting. An SQL database is internally employed in the backend to bookkeep user and system information including user and manager account information and lab settings.
 
-# Deploying EZSetup
+# Deployment of EZSetup
 
-EZSetup is deployed in two parts:  a database server and an application server.  While these can be housed in the same computer, it is advised they be set up on two different ones.  These may be either physical computers or [virtual machines](https://en.wikipedia.org/wiki/Secure_Shell) (VMs).  We assume that if you are deploying EZSetup, you have some basic knowledge of and experience with [Linux operating systems](https://en.wikipedia.org/wiki/Linux)—particularly the command line—and [Secure Shell](https://en.wikipedia.org/wiki/Secure_Shell) (SSH).
+EZSetup is deployed in two parts:  a database server and an application server.  These two servers can be housed in the same computer (either a physical computer or a virtual machine) or in two computers. Basic knowledge of and experience with [Linux operating systems](https://en.wikipedia.org/wiki/Linux), in particular the command line interface and [Secure Shell](https://en.wikipedia.org/wiki/Secure_Shell) (SSH) are assumed for EZSetup deployment.
 
-If you are using Windows and do not already have an SSH client, you can download PuTTY [here](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).  The easiest way to install it is to download the appropriate installer in the green "Package files" box.  If you are unsure whether your operating system is 32- or 64-bit, Western Digital has a succinct [guide](https://support.wdc.com/knowledgebase/answer.aspx?ID=9405) to help you find that information for different versions of Windows.
+If you use Windows OS for deployment and do not have an SSH client, you can download PuTTY at https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html. The easiest way to install it is to download the appropriate installer in the green "Package files" box. If you are not sure whether your operating system is 32- or 64-bit, Western Digital has a succinct [guide](https://support.wdc.com/knowledgebase/answer.aspx?ID=9405) to help you find that information for different versions of Windows.
 
 ## Basic Requirements
 
-Each of the servers described above must run on a Linux distribution.  Whichever distribution(s) you choose, it/they must be capable of running [Docker](https://en.wikipedia.org/wiki/Docker_(software)) Community Edition.  The Docker team maintains a [list of downloads](https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition) separated by distribution, and you can click on each to see installation instructions and basic prerequisites.  At the time of this writing (early November 2017), the following distributions support Docker.  (Note that the AWS and Azure downloads are meant to be deployed directly in Amazon’s and Microsoft’s cloud services, respectively.)
+Both application server and database server for EZSetup have to run on a Linux distribution. The Linux distribution you choose has to be capable of running [Docker](https://en.wikipedia.org/wiki/Docker_(software)) Community Edition. The Docker team maintains a [list of downloads](https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition) separated by distribution. You can click on each to see installation instructions and basic prerequisites. As of November 2017, the following distributions support Docker.
 
 * **Fedora:**  24, 25 (both 64-bit)
 
@@ -108,13 +89,13 @@ Each of the servers described above must run on a Linux distribution.  Whichever
 
 * **Debian:**  Stretch (stable) / Raspian Stretch, Jessie 8.0 (LTS) / Raspian Jessie, Wheezy 7.7 (LTS) (all 64-bit)
 
-The EZSetup development team currently uses Ubuntu 16.04 (LTS), which you can download [here](https://www.ubuntu.com/download/server/thank-you?country=US&version=16.04.3&architecture=amd64).  Using this will allow you to use the included install-docker.sh and install-compose.sh scripts to automate installing Docker Community Edition and [Docker Compose](https://docs.docker.com/compose/install/).  If you choose to download a distribution yourself, be sure that you download the server version, **not** the desktop version.
+The EZSetup development team currently uses 64-bit **Ubuntu 16.04 (LTS)**, which you can download from Ubuntu's official download sites. Using Ubuntu 16.04 LTS allows you to use the included install-docker.sh and install-compose.sh scripts to automate installing Docker Community Edition and [Docker Compose](https://docs.docker.com/compose/install/). 
 
-## Deploying the Database Server
+## Deployment of the Database Server
 
-1. Install your preferred Linux distribution on either a physical or virtual machine.  This machine must have network access to the application server and to the cloud on which you plan to deploy EZSetup labs.  (It may exist within the cloud you plan to use for labs.)
+1. Install your preferred Linux distribution on either a physical or virtual machine (VM). Here 64-bit Ubuntu 16.04 LTS is used as the reference OS. The machine for the database server is required to have network access to both the application server and the computing cloud on which the labs are deployed. Note that the VM for the database server may run in the cloud used for the labs.
 
-2. Log in to the server directly or via SSH.
+2. Log in to the server via its console interface or via SSH.
 
 3. Install [Docker Community Edition](https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition). 
 
@@ -135,13 +116,13 @@ source ~/.env
 sudo docker run -d -p 5432:5432 --name ezsetup_pg --restart=unless-stopped -e POSTGRES_USER=${POSTGRES_USER} -e POSTGRES_PASSWORD=${POSTGRES_PASSWORD} -e PGDATA=${PGDATA} -v $(CURDIR)/pgdata:${PGDATA} ezsetup/pg:latest 
 ```
 
-## Deploying the Application Server
+## Deployment of the Application Server
 
-The application server is a little more complicated.  It holds Docker containers for the proxy server as well as the frontend, the backend APIs, and the background worker. Docker Compose is needed to allow the three containers to run together.
+The deployment of application server is a little more complicated. The server hosts 4 Docker containers for the proxy server, the frontend, the backend APIs, and the background worker. Docker Compose is needed to allow the 4 containers to run together.
 
-1. Install your preferred Linux distribution on either a physical or virtual machine.  This machine must have network access to the application server and to the cloud on which you plan to deploy EZSetup labs.  (It may exist within the cloud you plan to use for labs.)
+1. Install your preferred Linux distribution on either a physical or virtual machine (VM). Here 64-bit Ubuntu 16.04 LTS is used as the reference OS. The machine for the application server is required to have network access to both the database server and the computing cloud on which the labs are deployed. Note that the VM for the application server may run in the cloud used for the labs.
 
-2. Log in to the server directly or via SSH.
+2. Log in to the server via its console interface or via SSH.
 
 3. Install [Docker Community Edition](https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition) and [Docker Compose](https://docs.docker.com/compose/install/).  
 
@@ -164,77 +145,77 @@ export POSTGRES_HOST
 bash up-services.sh all
 ```
 
-6. If you have a firewall in place, allow incoming and outgoing TCP traffic on ports 80, 443, and 5002.  This permits communications with other computers for HTTP, HTTPS, and EZSetup, respectively.
+6. If there is a firewall in place, inbound and outbound TCP traffic on ports 80, 443, and 5002 has to be allowed for communications with other computers for HTTP, HTTPS, and EZSetup, respectively.
 
-## Go to EZSetup
+## Access to EZSetup
 
-You can now navigate to your application server in a web browser.  Simply enter its public IP address (the same one you used for SSH) into the URL bar and press Enter.
+You now can access EZSetup through a Web browser by entering the assigned public IP address for EZSetup application (the same one you used for SSH) in the URL bar.
 
-# Logging In
+# Login
 
-1. Open a web browser and navigate to your EZSetup login page.  If you do not know the URL, ask your EZSetup administrator.
+1. Open a Web browser and navigate to your EZSetup login page.  If you do not know the URL, ask your EZSetup administrator.
 
-2. Enter your registered email address and password.  Click "Sign In."
+2. Enter your user account and password.  Click "Sign In."
 
 ![EZSetup login screen](image_1.png)
 
-Depending on your privileges, you will see between one and four tabs:  "Labs," “Scenarios,” “Users,” and “Workspace.”
+Depending on your privileges, you may see one or more tabs of "**Labs**," "**Scenarios**," "**Users**," and "**Workspace**.”
 
 ![List of tabs](image_2.png)
 
-This user is the EZSetup Manager and has permissions to manage labs, scenarios, and other users but does not have any workspaces.  The "Workspace" tab only appears for users that this user creates, regardless of the permissions they have been given.
+For example, the user ```root@uarl.edu``` shown in the above screenshot is an EZSetup Manager and has permissions to manage labs, scenarios, and other users but does not have any workspace.  The "Workspace" tab only shows up for those users who have been assigned one or multiple labs.
 
 # Labs
 
-This tab is used to create and maintain labs.  Each lab should be built from a scenario and provided to a number of users.  Any labs you have permission to manage will be listed numerically.  You can edit any of them or add a new one.
+This tab is used to create and maintain labs.  Each lab should be built from a **scenario** and provided to one or multiple **users**.  Labs allowed to be managed are listed numerically. A lab can be in one of the following states: Active, Not deployed; and such information is shown in the "Status" column. Labs that are "Active" can be destroyed and labs that are "Not deployed" can be deployed.
 
 ![The Lab tab](image_3.png)
 
-## New Lab
+## Creating a New Lab
 
-Create a new lab by clicking the "Create lab" button.
+A new lab can be created by clicking the "Create Lab" button.
 
 ![Create lab button](image_4.png)
 
-You will see the lab creation page.
+A screenshot of the lab creation page is shown below.
 
 ![Lab creation page](image_5.png)
 
-The name and description assigned determine how the lab appears in the lab list upon creation; they are also visible to users the users you specify when managing the lab.  "Scenario type" is a dropdown list filled with scenarios created using the “Scenarios” tab; you may also click “Create scenario” to create a new one.
+The "Name" and "Description" fields determine how the lab appears in the lab list upon creation. They are also visible to the users to whom they are assigned.  "Scenario type" is a dropdown list filled with the scenarios that were created either by you or by others who had made the scenarios public. You may click "Create Scenario" button to create a new scenario. Refer to [Scenarios](#scenarios-1) for more detail about how to create and manage scenarios.
 
-When you have finished setting the name, description, and scenario type, click the green "CREATE" button at the bottom of the page.
+When you finish setting the name, description, and scenario type, click the green "CREATE" button at the bottom of the page.
 
-## Manage Existing Lab
+## Managing an Existing Lab
 
-To manage a lab you have created or been given permission to manage, click the "Manage" button to the right of its name in the lab list.
+To manage an "Active" lab you have created or been given permission to manage, click the "Manage" button to the right of its name in the lab list.
+
+**Detail and screenshot of lab Management page are missing**
 
 ![Manage lab button](image_7.png)
 
-For undeployed lab, you will see the deployment page, where you can set the users to whom the lab will be assigned, and you can select the details of how to deploy the lab:
+To manage a "Not deployed" lab, you will see the deployment page by clicking "Deploy" button, where you can set the users to whom the lab will be assigned and specify the detail for deploying the lab.
 
 ![Lab deployment page](image_8.png)
 
-To assign the lab to a user, enter all or part of their name or email address into the search field.  This will bring up a list of users whose names or email addresses match the search.
+"Assign to" search field is used to specify the users for the lab. To assign the lab to a user, enter the user's full or partial name or his/her email address into the search field, which will bring up a list of users whose names or email addresses match the search.
 
 ![How to search and assign user](image_9.png)
 
-Press enter or click to the suggestion a user to add them to the users list.
+Press enter key or left click the mouse/touchpad to the suggestion, which adds the user in the list, or clear the search field and start a new search.
 
-Continue to add users in this way until you have selected all of the users you want.
+Continue to add users in the same manner until all the users are added.
 
-Note that you can also find multiple users at once.  To find all users with email addresses at ualr.edu, simply search for "ualr.edu":
+Note that user search returns all the records that match the search string. For example, search for "ualr.edu" will return all users with email address at ualr.edu, as shown in the following screenshot.
 
 ![Search for multiple users at once](image_12.png)
 
-Once you have added users, select deployment details at the bottom of the page.
+Once finishing adding users, it is the time to specify deployment details. The first thing is to select the type of "Cloud provider". Currently, OpenStack is the only type of cloud technology EZSetup fully supports. The OpenStack release should be recent. EZSetup has been tested with "Newton" release.
 
-### Deploying on OpenStack
+### Deployment on OpenStack
 
 For OpenStack, "AuthURL" will automatically fill to http://keystone.maas:5000/v2.0, but you may need to adjust it to match your OpenStack platform.  To find the appropriate URL, log in to your OpenStack account and select Project › API Access in the lefthand menu.  When the API Access page loads, your AuthURL is listed next to the “Identity” service.
 
 ![How to find Openstack authentication URL](image_14.png)
-
-If you have an account with [Chameleon Cloud](https://www.chameleoncloud.org/), you can use https://openstack.tacc.chameleoncloud.org:5000/v2.0; note that you need a Chameleon account for this to work.  The remaining fields are for your OpenStack username and password and the OpenStack project on which you wish to deploy the lab.
 
 ![Enter Openstack credentials for deployment](image_15.png)
 
