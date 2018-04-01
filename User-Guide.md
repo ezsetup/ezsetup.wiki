@@ -22,7 +22,6 @@
             * [Router](#router)
             * [Network](#network)
             * [Link](#link)
-         * [Backup / Restore](#backup--restore)
          * [Properties](#properties)
             * [Instance Properties](#instance-properties)
             * [Router Properties](#router-properties)
@@ -47,6 +46,7 @@ EZSetup is among the latest in cloud-based platforms, a new trend in virtualizat
 
 EZSetup was proposed by Yanyan Li, Dung Nguyen, and Mengjun Xie, Ph.D., in a paper published in the Proceedings of the 18th ACM Annual Conference on Information Technology Education (SIGITE'17).  The full paper can be accessed at https://mengjunxie.org/papers/SIGITE_2017.pdf (DOI 10.1145/3125659.3125699). Please refer to the paper for the design detail of EZSetup. The goal of EZSetup is to provide an easy and user-friendly mechanism to create virtual environments for security and networking practices on demand and at scale.  EZSetup can be applied to both academic curriculum (e.g., security labs) and extracurricular activities (e.g., cyber defense competitions).  EZSetup aims to further lower the barriers in promoting hands-on security practices and help address projected shortages of cybersecurity professionals.
 
+The latest online version of this guide is hosted at https://github.com/ezsetup/ezsetup/wiki/User-Guide
 ## System Design
 
 EZSetup is a Web application consisting of a frontend (user interface (UI)) and a backend. It can be deployed on a physical or virtual Web server.  In order to use EZSetup to create a virtual environment in a computing cloud (e.g., an OpenStack cloud), a user is required to have access to the target cloud and have all necessary cloud resources (such as computing, networking, and storage resources) for the environment.
@@ -90,7 +90,7 @@ Both application server and database server for EZSetup have to run on a Linux d
 
 * **Debian:**  Stretch (stable) / Raspian Stretch, Jessie 8.0 (LTS) / Raspian Jessie, Wheezy 7.7 (LTS) (all 64-bit)
 
-The EZSetup development team currently uses 64-bit **Ubuntu 16.04 (LTS)**, which you can download from Ubuntu's official download sites. Using Ubuntu 16.04 LTS allows you to use the included install-docker.sh and install-compose.sh scripts to automate installing Docker Community Edition and [Docker Compose](https://docs.docker.com/compose/install/). 
+The EZSetup development team currently uses and tests EZSetup on 64-bit **Ubuntu 16.04 (LTS)**, which you can download from Ubuntu's official download sites. 
 
 ## Deployment of the Database Server
 
@@ -133,8 +133,9 @@ The deployment of application server is a little more complicated. The server ho
 POSTGRES_USER=ezsetup
 POSTGRES_PASSWORD=*[your database password]*
 POSTGRES_HOST=*[your database server’s IP address]*
-
-export WEBAPP_VUE_VERSION
+EZSETUP_ROOT_EMAIL=*[your defined EZSetUp root email address]*
+EZSETUP_ROOT_USER=*[your defined EZSetUp root user]*
+EZSETUP_ROOT_PASSWORD=*[your defined EZSetUp root password]*
 
 export POSTGRES_USER
 export POSTGRES_PASSWORD
