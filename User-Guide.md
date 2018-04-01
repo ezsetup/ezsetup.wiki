@@ -415,7 +415,7 @@ You can click the blue "View" button next to the lab's name to view its live set
 
 You can click an item: instance, router, network, or link, to view its properties.
 
-![Properties pane](image_58.png)
+![Properties pane](image_59.png)
 
 ## Instance / Router Properties
 
