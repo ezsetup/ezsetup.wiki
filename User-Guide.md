@@ -138,6 +138,7 @@ POSTGRES_HOST=*[your database server’s IP address]*
 EZSETUP_ROOT_EMAIL=*[your defined EZSetUp root email address]*
 EZSETUP_ROOT_USER=*[your defined EZSetUp root user]*
 EZSETUP_ROOT_PASSWORD=*[your defined EZSetUp root password]*
+EZSETUP_PUBLIC_IP=*[your application server public IP]*
 
 export POSTGRES_USER
 export POSTGRES_PASSWORD
