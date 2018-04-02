@@ -114,7 +114,7 @@ export PGDATA
 
 ```bash
 source ~/.env
-sudo docker run -d -p 5432:5432 --name ezsetup_pg --restart=unless-stopped -e POSTGRES_USER=${POSTGRES_USER} -e POSTGRES_PASSWORD=${POSTGRES_PASSWORD} -e PGDATA=${PGDATA} -v $(CURDIR)/pgdata:${PGDATA} ezsetup/pg:latest 
+sudo docker run -d -p 5432:5432 --name ezsetup_pg --restart=unless-stopped -e POSTGRES_USER=${POSTGRES_USER} -e POSTGRES_PASSWORD=${POSTGRES_PASSWORD} -e PGDATA=${PGDATA} -v $(/bin/pwd)/pgdata:${PGDATA} ezsetup/pg:latest 
 ```
 
 6. If there is a firewall in place, inbound traffic on port 5432 has to be allowed for communications to Postgresql
