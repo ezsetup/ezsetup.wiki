@@ -98,7 +98,7 @@ The EZSetup development team currently uses and tests EZSetup on 64-bit **Ubuntu
 
 2. Log in to the server via its console interface or via SSH.
 
-3. Install [Docker Community Edition](https://store.docker.com/search?offering=community&operating_system=linux&q=&type=edition). 
+3. Install [Docker Community Edition](https://store.docker.com/search?offering=community&type=edition). 
 
 4. Add the following lines to your ~/.env file:
 ```bash
