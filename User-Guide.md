@@ -142,6 +142,9 @@ EZSETUP_ROOT_PASSWORD=*[your defined EZSetUp root password]*
 export POSTGRES_USER
 export POSTGRES_PASSWORD
 export POSTGRES_HOST
+export EZSETUP_ROOT_EMAIL
+export EZSETUP_ROOT_USER
+export EZSETUP_ROOT_PASSWORD
 ```
 
 5. Copy content of this [file](https://raw.githubusercontent.com/ezsetup/deployment/master/docker-compose.yml) to `docker-compose.yml`, and this [file](https://raw.githubusercontent.com/ezsetup/deployment/master/up-services.sh) to `up-services.sh` then start the docker-compose:
